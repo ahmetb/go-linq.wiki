@@ -35,8 +35,8 @@ oscar := Pet{"Oscar",   8, &jeremy}
 ruby := Pet{"Ruby",     3, &clara}
 roxie := Pet{"Roxie",   4, &clara}
 
-people := []T{&clara, &tim, &jeremy, &julia, &emma}
-pets := []T{&buddy, &lucky, &tucker, &oscar, &ruby, &roxie}
+people := []Person{&clara, &tim, &jeremy, &julia, &emma}
+pets := []Pet{&buddy, &lucky, &tucker, &oscar, &ruby, &roxie}
 ~~~
 
 ## 1. From-Where-Select
