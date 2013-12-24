@@ -6,28 +6,17 @@ import .  "github.com/ahmetalpbalkan/go-linq"
 
 ## Start using
 
-Entry point function to the package is  `From([]T)`. This means you will always give slice of type `T` (imported above) to `linq`.
-
-#### Example: static initialization
+Entry point function to the package is  `From(slice)`. The package has enough magic to take slice of any type!
     
 ~~~go
-slice := []T{"foo", "bar", "gopher"}
+slice := []string{"foo", "bar", "gopher"}
 query := From(slice) ...
 ~~~
 
-#### Example: static initialization
+or even mixed types with the help of `linq.T` type:
 
 ~~~go
-func toT(arr []string) (out []T){
-    out = make([]T, len(arr)
-    for i,v := range arr {
-         out[i] = v
-    }
-    return
-}
-
-slice := []string{"foo", "bar", "gopher"}
-query := From(toT(slice)) ...
+slice := []T{3.14, uint64(9999), 10, int8(7), float32(1.618)}
+query := From(slice) ...
 ~~~
-
 # Next: [[Quickstart by Example|Quickstart]]
