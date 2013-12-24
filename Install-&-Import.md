@@ -1,7 +1,6 @@
-## Install
+
     $ go get github.com/ahmetalpbalkan/go-linq
 
-## Import
 ~~~go
 import .  "github.com/ahmetalpbalkan/go-linq"
 ~~~
