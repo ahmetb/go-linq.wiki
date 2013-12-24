@@ -35,8 +35,8 @@ oscar := Pet{"Oscar",   8, &jeremy}
 ruby := Pet{"Ruby",     3, &clara}
 roxie := Pet{"Roxie",   4, &clara}
 
-people := []Person{&clara, &tim, &jeremy, &julia, &emma}
-pets := []Pet{&buddy, &lucky, &tucker, &oscar, &ruby, &roxie}
+people := []*Person{&clara, &tim, &jeremy, &julia, &emma}
+pets := []*Pet{&buddy, &lucky, &tucker, &oscar, &ruby, &roxie}
 ~~~
 
 ## 1. From-Where-Select
@@ -106,13 +106,13 @@ youngest, err := From(people).Select(ages).MinInt() // return: 12
 // oldest, err := From(people).OrderBy(lessByAge).LastOrNil()
 ~~~
 
-3. Set Operations
+## 3. Set Operations
 
 Assume we have two pet shops in town
 
 ~~~go
-shop1Members := []T{&jeremy, &julia, &emma}
-shop2Members := []T{&clara, &tim, &julia, &emma}
+shop1Members := []*Person{&jeremy, &julia, &emma}
+shop2Members := []*Person{&clara, &tim, &julia, &emma}
 ~~~
 
 **Query:** Find members of both shops. Then find only Shop-1 members. Then find all members.
@@ -189,5 +189,7 @@ pairs, error := From(people).GroupJoin(pets, outerKeySelector, innerKeySelector,
 //     {"Emma", 0},
 //     }
 ~~~
+
+Note that in the **GroupJoin**, matching inners are passed as `[]T` (slice of `T`, where T is just an alias to `interface{}`). You can loop through the values and create a new slice in the type you'd like by doing type assertion.
 
 # Next: [[Parallel LINQ (PLINQ)]]
