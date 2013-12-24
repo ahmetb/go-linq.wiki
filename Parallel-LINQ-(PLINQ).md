@@ -31,7 +31,7 @@ import "net/dial"
 import "fmt"
 ...
 
-d := []T{"google.com", "ahmetalpbalkan.com", "news.ycombinator.com", "dailybbble.herokuapp.com"}
+d := []string{"google.com", "ahmetalpbalkan.com", "news.ycombinator.com", "dailybbble.herokuapp.com"}
 
 ok,err := From(d)
         .AsParallel()                   //      <-- parallel
