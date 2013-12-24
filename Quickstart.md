@@ -153,12 +153,12 @@ resultSelector   := func(this, that T) T { return pair{that.(*Pet).age, this.(*P
 
 pairs, error := From(people).Join(pets, outerKeySelector, innerKeySelector, resultSelector).Results()
 // return: 
-// {3, 14}  (ruby,clara)
-// {4, 14}  (roxie,clara)
-// {5, 21}  (buddy,tim)
-// {1, 12}  (tucker,jeremy)
-// {8, 12}  (oscar,jeremy)
-// {10, 18}  (lucky,julia)
+// {{3, 14},    <-- (ruby,clara)
+// {4, 14},     <--(roxie,clara)
+// {5, 21},     <-- (buddy,tim)
+// {1, 12},     <-- (tucker,jeremy)
+// {8, 12},     <-- (oscar,jeremy)
+// {10, 18}}    <-- (lucky,julia)
 // Note that emma does not have a pet
 ~~~
 
