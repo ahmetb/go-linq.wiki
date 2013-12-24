@@ -72,6 +72,8 @@ Sum of all ages can be obtained by `.Sum()` function as well.
 
 The package internally handles type assertions needed for arithmetics on [numeric types](http://golang.org/ref/spec#Numeric_types)
 
+***
+
 **Query:** Find oldest pet owner.
 
 First we will sort the pet owners by age, then we will reverse it to get descending order and we will take the first element. Or better, we just take the last element when it is sorted.
@@ -87,6 +89,8 @@ oldest, err := From(owners).OrderBy(lessByAge).Reverse().FirstOrNil() // return 
 // oldest, err := From(owners).OrderBy(lessByAge).LastOrNil()
 ~~~
 
+***
+
 **Query:** Find age of youngest pet owner
 
 First we will extract ages into a new query and then find the minimum element.
@@ -100,4 +104,47 @@ youngest, err := From(owners).Select(ages).MinInt() // return: 12
 // or better:
 // oldest, err := From(owners).OrderBy(lessByAge).LastOrNil()
 ~~~
+
+3. Set Operations
+
+Assume we have two pet shops in town
+
+~~~go
+shop1Members := []T{&jeremy, &julia, &emma}
+shop2Members := []T{&clara, &tim, &julia, &emma}
+~~~
+
+**Query:** Find pet owners member of both shops. Then find only Shop-1 members. Then find all members.
+
+~~~go
+both, err := From(shop1Members).Intersect(shop2Members).Results()
+shop1Only, err := From(shop1Members).Except(shop2Members).Results()
+all, err := From(shop1Members).Union(shop2Members).Results()
+~~~
+
+**Query:** Get Names of pet owners and return each name only once, in sorted order.
+
+~~~go
+names, err := From(pets)
+    .Select(func(pet T)(T, error){
+        return pet.(*Pet).owner.name, nil
+    })
+    .Distinct()
+    .OrderStrings()
+    .Results()
+~~~     
+
+
+## 4. Joins
+
+**Query:** Find pets owned by each pet owner.
+
+In this query, we will join `pets` and `owners` slices. We can make `owners` the outer collection and `pets` the inner collection and join on the `owner.name`. In the results, we will return a `Pair` of `<petName, ownerName>` and application logic will use it.
+
+This is a typical **equi-join** operation.
+
+~~~go
+type pair struct {pet, owner string}
+
+
 # &rarr; Next: [[Parallel LINQ]]
