@@ -26,7 +26,7 @@ go-linq provides following query and manipulation operations on slices. Here is 
 | Any          |           ✓          |          ✓        | 
 | AnyWith          |           ✓          |          ✓        | 
 | Single     |           ✓          |          ✓        | 
-| SingleOrNil     |           ✓          |                  | 
+
 | First     |           ✓          |                  | 
 | FirstOrNil     |           ✓          |                  | 
 | Last     |           ✓          |                  | 
