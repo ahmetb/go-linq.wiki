@@ -36,3 +36,4 @@ go-linq provides following query and manipulation operations on slices. Here is 
 | MinInt, MinUint, MinFloat64      |           ✓          |                  | 
 | MaxInt, MaxUint, MaxFloat64      |           ✓          |                  | 
 
+# Next: [[Remarks & Notes]]
