@@ -1,4 +1,3 @@
-
     $ go get github.com/ahmetalpbalkan/go-linq
 
 ~~~go
@@ -31,4 +30,4 @@ slice := []string{"foo", "bar", "gopher"}
 query := From(toT(slice)) ...
 ~~~
 
-# Next: [[Query Functions]]
+# Next: [[Quickstart by Example|Quickstart]]
