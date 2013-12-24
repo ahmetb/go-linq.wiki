@@ -1,8 +1,8 @@
 Here is a crash course `go-linq`! 
 Here is what we are going to cover:
 
-1. [From-Where-Select](#1-from-where-select)
-2. [Arithmetic Operations](#Arithmetic Operations)
+1. From-Where-Select
+2. Arithmetic Operations and Ordering
 3. Set Operations
 4. Joins
 
@@ -40,7 +40,7 @@ pets := []T{&buddy, &lucky, &tucker, &oscar, &ruby, &roxie}
 
 ## 1. From-Where-Select
 
-**Query:** Names of the pet owners older than 18 years old.
+**Query:** Find names of the pet owners older than 18 years old.
 
 Our query will look like `From(owners).Where(over18).Select(getName).Results()` here is full implementation:
 
@@ -52,10 +52,52 @@ getName := func(in T) (T, error){
      return in.(*Person).name, nil
 }
 names, err := From(owners).Where(over18).Select(getName).Results()
+// return: {&tim, &julia, &emma}
 ~~~
 
 As you see, every LINQ function returns an additional `error` parameter in case a processing error occurs in the passed query function and this error will be carried on as the final error in `err` variable. Here, `names` field has type of `[]T`, you can assert type to string and use it.
 
+## 2. Arithmetic Operations and Ordering
 
+**Query:** Find average age of pet owners.
 
+First, our query should extract ages of Persons and then average them.
+
+~~~go
+getAge := func(in T) (T, error) { return in.(*Person).age, nil }
+avgAge, error := From(owners).Select(getAge).Average() // return: 17.0
+~~~
+
+Sum of all ages can be obtained by `.Sum()` function as well.
+
+The package internally handles type assertions needed for arithmetics on [numeric types](http://golang.org/ref/spec#Numeric_types)
+
+**Query:** Find oldest pet owner.
+
+First we will sort the pet owners by age, then we will reverse it to get descending order and we will take the first element. Or better, we just take the last element when it is sorted.
+
+~~~go
+lessByAge := func(this, that T) bool {
+    return this.(*Person).age < that.(*Person).age
+} // this is our comparator function 'less'
+
+oldest, err := From(owners).OrderBy(lessByAge).Reverse().FirstOrNil() // return &tim
+
+// or better:
+// oldest, err := From(owners).OrderBy(lessByAge).LastOrNil()
+~~~
+
+**Query:** Find age of youngest pet owner
+
+First we will extract ages into a new query and then find the minimum element.
+
+~~~go
+ages := func(in T) (T, error) {
+    return this.(*Person).age, nil
+}
+youngest, err := From(owners).Select(ages).MinInt() // return: 12
+
+// or better:
+// oldest, err := From(owners).OrderBy(lessByAge).LastOrNil()
+~~~
 # &rarr; Next: [[Parallel LINQ]]
