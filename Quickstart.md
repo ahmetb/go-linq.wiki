@@ -190,4 +190,4 @@ pairs, error := From(people).GroupJoin(pets, outerKeySelector, innerKeySelector,
 //     }
 ~~~
 
-# &rarr; Next: [[Parallel LINQ (PLINQ)]]
+# Next: [[Parallel LINQ (PLINQ)]]
