@@ -1,4 +1,4 @@
-Hell yeah! Why wouldn't Go have its own [PLINQ](http://msdn.microsoft.com/en-us/library/dd460688(v=vs.110).aspx)? Now it has!
+**Why wouldn't Go have its own [PLINQ]?** Hell yeah, because it already has!
 
 Certain functions involving applying a function to every item of the sequence like `Where`, `Select`, `All`, `Any`, `CountBy` can be parallelized very easily using goroutines under the hood.
 
@@ -51,3 +51,6 @@ ok,err := From(d)
 ~~~
 
 # Next: [[Table of Query Functions|Query Functions]]
+
+
+[PLINQ]: http://msdn.microsoft.com/en-us/library/dd460688(v=vs.110).aspx
