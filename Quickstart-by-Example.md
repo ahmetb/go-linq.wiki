@@ -1,3 +1,0 @@
-...
-
-# Next: [[Query Functions]]
