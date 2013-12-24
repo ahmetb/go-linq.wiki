@@ -1,4 +1,3 @@
-
 ## Install
     $ go get github.com/ahmetalpbalkan/go-linq
 
