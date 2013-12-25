@@ -20,6 +20,12 @@ While invoking functions in parallel for each element, at any point if a predica
 
 The AggregateException mechanism in .NET is not implement in this library since errors are designed to be just strings in Go.
 
+### On Throttling Max Goroutines
+
+Currently there is no limitation on number of goroutines running at a time because a goroutine started for each element of the source sequence. So if you have 1M elements as input to a plinq function, you will end up 1M goroutines. 
+
+Theoretically, there is not much wrong with that. Currently there is no support for processing in batches, I am planning to add it if I hear from you. If you'd like to contribute, you might consider making chan sizes configurable.
+
 ### Example: PLINQ in Go
 
 The following code is not complete but you will get the idea.
