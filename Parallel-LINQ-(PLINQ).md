@@ -26,7 +26,7 @@ Currently there is no limitation on number of goroutines running at a time becau
 
 Theoretically, there is not much wrong with that. Currently there is no support for processing in batches, I am planning to add it if I hear from you. If you'd like to contribute, you might consider making chan sizes configurable.
 
-### Example: PLINQ in Go
+## Example: PLINQ in Go
 
 The following code is not complete but you will get the idea.
 
