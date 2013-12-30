@@ -42,7 +42,7 @@ d := []string{"google.com", "ahmetalpbalkan.com", "news.ycombinator.com", "daily
 ok,err := From(d)
         .AsParallel()                   //      <-- parallel
         .Select(func(in T) (T, error){  //      <-- convert to full URLs
-            return , nil
+            return fmt.Sprintf("http://%s/favicon.ico", in), nil
         })
         .All(func(in T) (bool,error){   //      <-- check if all have favicon
             resp, err := http.Get(in.(string))
