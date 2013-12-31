@@ -1,3 +1,5 @@
+### [Project Homepage &rarr;](http://ahmetalpbalkan.github.io/go-linq)
+
 ### Table of Contents
 
 1. [Install & Import](https://github.com/ahmetalpbalkan/go-linq/wiki/Install-&-Import)
