@@ -27,11 +27,8 @@ go-linq provides following query and manipulation operations on slices. Here is 
 | AnyWith          |           ✓          |          ✓        | 
 | Single     |           ✓          |          ✓        | 
 | First     |           ✓          |                  | 
-| FirstOrNil     |           ✓          |                  | 
 | Last     |           ✓          |                  | 
-| LastOrNil     |           ✓          |                  | 
-| ElementAt     |           ✓          |                  | 
-| ElementAtOrNil     |           ✓          |                  | 
+| ElementAt     |           ✓          |                  |
 | MinInt, MinUint, MinFloat64      |           ✓          |                  | 
 | MaxInt, MaxUint, MaxFloat64      |           ✓          |                  | 
 
