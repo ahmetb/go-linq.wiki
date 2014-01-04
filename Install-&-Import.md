@@ -4,7 +4,7 @@
 import .  "github.com/ahmetalpbalkan/go-linq"
 ~~~
 
-> If you don't want to import exported stuff directly with ".", then you can import normally and refer to exported types and methods with package name `linq`
+> If you don't want to import exported stuff directly with ".", then you can import normally and refer to exported types and methods with package name `linq` as a qualifier.
 
 ## Start using
 
