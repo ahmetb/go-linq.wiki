@@ -4,6 +4,8 @@
 import .  "github.com/ahmetalpbalkan/go-linq"
 ~~~
 
+> If you don't want to import exported stuff directly with ".", then you can import normally and refer to exported types and methods with package name `linq`
+
 ## Start using
 
 Entry point function to the package is  `From(slice)`. The package has enough magic to take slice of any type!
