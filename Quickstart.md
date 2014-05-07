@@ -103,7 +103,7 @@ ages := func(in T) (T, error) {
 youngest, err := From(people).Select(ages).MinInt() // return: 12
 
 // or better:
-// oldest, err := From(people).OrderBy(lessByAge).LastOrNil()
+// youngest, err := From(people).OrderBy(lessByAge).FirstOrNil()
 ~~~
 
 ## 3. Set Operations
