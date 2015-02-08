@@ -14,7 +14,7 @@ type Person struct {
 }
 type Pet struct {
 	name  string
-        age int
+	age int
 	owner *Person
 }
 ~~~
