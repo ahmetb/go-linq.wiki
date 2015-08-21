@@ -31,6 +31,7 @@ go-linq provides following query and manipulation operations on slices. Here is 
 | ElementAt     |           ✓          |                  |
 | MinInt, MinUint, MinFloat64      |           ✓          |                  | 
 | MaxInt, MaxUint, MaxFloat64      |           ✓          |                  | 
+| Zip          |           ✓          |          ✓        | 
 
 ### &rarr; [See go doc for functions above](http://godoc.org/github.com/ahmetalpbalkan/go-linq) ([Mirror](http://codebot.io/doc/pkg/github.com/ahmetalpbalkan/go-linq))
 
